@@ -28,9 +28,7 @@ fun App(modifier: Modifier = Modifier) {
         entryProvider =
             entryProvider {
               entry<Route.Home> { HomeRoute(onItemClick = { backStack.add(Route.Details(it)) }) }
-              entry<Route.Details> { route ->
-                DetailsRoute(route = route, onBack = { backStack.removeLastOrNull() })
-              }
+              entry<Route.Details> { route -> DetailsRoute(route = route) }
             },
     )
   }

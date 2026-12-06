@@ -3,6 +3,7 @@ package com.example.tv
 import android.view.KeyEvent
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.test.ComposeUiTestConfig
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -28,10 +29,8 @@ class NavigationTest {
 
     pressKey(KeyEvent.KEYCODE_DPAD_RIGHT)
     pressKey(KeyEvent.KEYCODE_DPAD_CENTER)
-    composeTestRule
-        .onNodeWithText(composeTestRule.activity.getString(R.string.back))
-        .assertIsFocused()
-    composeTestRule.onNodeWithText(opened).assertExists()
+    composeTestRule.onNodeWithText(FakeCatalog[0].title).assertDoesNotExist()
+    composeTestRule.onNodeWithText(opened).assertIsDisplayed()
 
     pressKey(KeyEvent.KEYCODE_BACK)
     composeTestRule.onNodeWithText(opened).assertIsFocused()
