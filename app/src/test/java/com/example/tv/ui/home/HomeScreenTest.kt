@@ -1,8 +1,13 @@
 package com.example.tv.ui.home
 
+import android.content.Context
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTestConfig
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -11,8 +16,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.tv.FakeImageLoaderRule
+import com.example.tv.R
 import com.example.tv.data.CatalogItem
 import com.example.tv.data.ItemId
 import org.junit.Assert.assertEquals
@@ -62,6 +69,17 @@ class HomeScreenTest {
     pressKeys(listOf(Key.DirectionRight, Key.DirectionCenter))
 
     assertEquals(ItemId("1"), opened)
+  }
+
+  @Test
+  fun `announces loading politely to screen readers`() {
+    composeTestRule.setContent { HomeScreen(HomeUiState.Loading, onItemClick = {}) }
+
+    composeTestRule
+        .onNodeWithText(
+            ApplicationProvider.getApplicationContext<Context>().getString(R.string.loading),
+        )
+        .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
   }
 
   @Test
