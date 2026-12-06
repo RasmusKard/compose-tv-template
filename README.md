@@ -16,6 +16,7 @@ A template for an Android TV app in Kotlin and [Jetpack Compose for TV](https://
 | Code style | [Spotless](https://github.com/diffplug/spotless) with [ktfmt](https://github.com/facebook/ktfmt), [detekt](https://detekt.dev/) with the [Compose rules](https://mrmans0n.github.io/compose-rules/) |
 | Release build | [R8 and resource shrinking](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization) |
 | CI | [GitHub Actions](.github/workflows/ci.yml) |
+| Agent skills | [`compose-tv`](.claude/skills/compose-tv/SKILL.md) and [`tv-design`](.claude/skills/tv-design/SKILL.md) for Claude Code: TV coding and design rules with links to Google's guides |
 
 Versions are in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
 
