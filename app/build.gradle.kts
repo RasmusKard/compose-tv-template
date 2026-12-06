@@ -49,6 +49,7 @@ android {
 
 detekt {
   buildUponDefaultConfig = true
+  source.setFrom("src")
   config.setFrom("$rootDir/config/detekt/detekt.yml")
 }
 
